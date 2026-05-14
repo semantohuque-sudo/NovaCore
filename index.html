@@ -1,0 +1,424 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NovaCore Science Club</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#050816;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* Background Animation */
+body::before{
+    content:"";
+    position:fixed;
+    width:200%;
+    height:200%;
+    background:
+    radial-gradient(circle,#00f7ff22 2px,transparent 2px);
+    background-size:50px 50px;
+    animation:moveBg 20s linear infinite;
+    z-index:-1;
+}
+
+@keyframes moveBg{
+    0%{transform:translate(0,0);}
+    100%{transform:translate(-50px,-50px);}
+}
+
+/* Navbar */
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 10%;
+    background:rgba(0,0,0,0.5);
+    backdrop-filter:blur(10px);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:28px;
+    font-family:'Orbitron',sans-serif;
+    color:#00f7ff;
+    font-weight:bold;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:25px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:#00f7ff;
+}
+
+/* Hero Section */
+.hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.hero h1{
+    font-size:70px;
+    font-family:'Orbitron',sans-serif;
+    color:#00f7ff;
+    text-shadow:0 0 20px #00f7ff;
+}
+
+.hero p{
+    max-width:800px;
+    margin-top:20px;
+    font-size:20px;
+    line-height:1.8;
+    color:#d5d5d5;
+}
+
+.btn{
+    margin-top:30px;
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    background:#00f7ff;
+    color:black;
+    font-weight:bold;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.4s;
+    box-shadow:0 0 20px #00f7ff;
+}
+
+.btn:hover{
+    transform:scale(1.1);
+    background:white;
+}
+
+/* Sections */
+section{
+    padding:80px 10%;
+}
+
+.section-title{
+    text-align:center;
+    font-size:45px;
+    margin-bottom:50px;
+    color:#00f7ff;
+    font-family:'Orbitron',sans-serif;
+}
+
+/* About */
+.about{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:40px;
+    align-items:center;
+}
+
+.about-box{
+    background:#0d1328;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 0 20px rgba(0,247,255,0.2);
+    transition:0.4s;
+}
+
+.about-box:hover{
+    transform:translateY(-10px);
+}
+
+/* Projects */
+.projects{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.project-card{
+    background:#0d1328;
+    padding:25px;
+    border-radius:20px;
+    transition:0.4s;
+    border:1px solid rgba(0,247,255,0.2);
+    position:relative;
+    overflow:hidden;
+}
+
+.project-card::before{
+    content:"";
+    position:absolute;
+    width:150%;
+    height:150%;
+    background:linear-gradient(45deg,transparent,#00f7ff33,transparent);
+    top:-100%;
+    left:-100%;
+    transition:0.6s;
+}
+
+.project-card:hover::before{
+    top:100%;
+    left:100%;
+}
+
+.project-card:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 25px #00f7ff55;
+}
+
+.project-card h3{
+    color:#00f7ff;
+    margin-bottom:15px;
+}
+
+.project-card p{
+    color:#cfcfcf;
+    line-height:1.6;
+}
+
+/* Contact */
+.contact{
+    text-align:center;
+}
+
+.email-box{
+    display:inline-block;
+    margin-top:20px;
+    background:#0d1328;
+    padding:20px 35px;
+    border-radius:20px;
+    box-shadow:0 0 20px rgba(0,247,255,0.2);
+    font-size:20px;
+    color:#00f7ff;
+}
+
+/* Footer */
+footer{
+    text-align:center;
+    padding:30px;
+    background:#02040c;
+    color:#aaa;
+    margin-top:50px;
+}
+
+/* Responsive */
+@media(max-width:768px){
+    .hero h1{
+        font-size:45px;
+    }
+
+    .hero p{
+        font-size:16px;
+    }
+
+    nav{
+        flex-direction:column;
+        gap:15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav>
+    <div class="logo">NovaCore Science Club</div>
+
+    <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+    <h1>NovaCore Science Club</h1>
+
+    <p>
+        Exploring the future through science, robotics, electronics,
+        engineering, coding, innovation and creativity.
+        NovaCore Science Club is a community of young innovators
+        who dream beyond limits and transform ideas into reality.
+    </p>
+
+    <button class="btn">Join The Innovation</button>
+</section>
+
+<!-- About -->
+<section id="about">
+    <h2 class="section-title">About Us</h2>
+
+    <div class="about">
+        <div class="about-box">
+            <h3>Our Mission</h3>
+            <p>
+                Our mission is to inspire students to explore science
+                and technology through practical projects, teamwork,
+                creativity and innovation.
+            </p>
+        </div>
+
+        <div class="about-box">
+            <h3>What We Do</h3>
+            <p>
+                We build exciting science projects, robotics systems,
+                drones, automation devices, AI experiments and
+                engineering prototypes that help students learn
+                real-world skills.
+            </p>
+        </div>
+
+        <div class="about-box">
+            <h3>Future Vision</h3>
+            <p>
+                NovaCore aims to create future scientists, engineers,
+                inventors and innovators who can solve real-world
+                problems using science and technology.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+    <h2 class="section-title">Our Projects</h2>
+
+    <div class="projects">
+
+        <div class="project-card">
+            <h3>Radar System</h3>
+            <p>Arduino powered ultrasonic radar system with real-time object detection.</p>
+        </div>
+
+        <div class="project-card">
+            <h3>Drone Building</h3>
+            <p>Designing and assembling beginner-friendly flying drones.</p>
+        </div>
+
+        <div class="project-card">
+            <h3>Smart Dustbin</h3>
+            <p>Automatic sensor-based dustbin for touchless waste disposal.</p>
+        </div>
+
+        <div class="project-card">
+            <h3>Line Follower Robot</h3>
+            <p>Robot that automatically follows a black tracking line.</p>
+        </div>
+
+        <div class="project-card">
+            <h3>Bluetooth Car</h3>
+            <p>Wireless robot car controlled using smartphone Bluetooth.</p>
+        </div>
+
+        <div class="project-card">
+            <h3>Home Automation</h3>
+            <p>Control lights and appliances using mobile devices.</p>
+        </div>
+
+        <div class="project-card">
+            <h3>Mini Weather Station</h3>
+            <p>Temperature and humidity monitoring science project.</p>
+        </div>
+
+        <div class="project-card">
+            <h3>Solar Tracker</h3>
+            <p>System that tracks sunlight for better solar efficiency.</p>
+        </div>
+
+        <div class="project-card">
+            <h3>Fire Alarm System</h3>
+            <p>Smoke and heat detection safety system for buildings.</p>
+        </div>
+
+        <div class="project-card">
+            <h3>Automatic Street Light</h3>
+            <p>LDR-based street light system that works automatically.</p>
+        </div>
+
+        <div class="project-card">
+            <h3>AI Voice Assistant</h3>
+            <p>Simple artificial intelligence voice-controlled assistant.</p>
+        </div>
+
+        <div class="project-card">
+            <h3>Water Level Indicator</h3>
+            <p>Electronic system to monitor water tank levels.</p>
+        </div>
+
+        <div class="project-card">
+            <h3>Gesture Control Robot</h3>
+            <p>Robot controlled using hand gestures and sensors.</p>
+        </div>
+
+        <div class="project-card">
+            <h3>Security Alarm</h3>
+            <p>Motion detection alarm system for security purposes.</p>
+        </div>
+
+        <div class="project-card">
+            <h3>Rocket Prototype</h3>
+            <p>Experimental mini rocket design and testing project.</p>
+        </div>
+
+        <div class="project-card">
+            <h3>Smart Irrigation</h3>
+            <p>Automatic plant watering system using moisture sensors.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="contact">
+    <h2 class="section-title">Contact Us</h2>
+
+    <p>
+        Interested in science, robotics or innovation?
+        Connect with NovaCore Science Club.
+    </p>
+
+    <div class="email-box">
+        novacorescienceclub@gmail.com
+    </div>
+
+    <br>
+
+    <div class="email-box">
+        01720682313
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    © 2026 NovaCore Science Club | Innovate • Explore • Create
+</footer>
+
+</body>
+</html>
